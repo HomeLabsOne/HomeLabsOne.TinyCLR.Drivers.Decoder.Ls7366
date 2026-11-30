@@ -1,4 +1,4 @@
-﻿# ImplicateX.TinyCLR.Drivers.Decoder.Ls7366
+﻿# HomeLabsOne.TinyCLR.Drivers.Decoder.Ls7366
 
 A high‑precision 32‑bit quadrature decoder for TinyCLR OS 3.x based on the LS7366R hardware counter.  
 Unlike software‑based rotary encoder solutions, the LS7366R provides dropout‑free, skip‑free, fully deterministic counting — ideal for mechanical encoders such as the EC11.
@@ -19,7 +19,7 @@ Unlike software‑based rotary encoder solutions, the LS7366R provides dropout�
 ## 📦 Installation
 
 Install via NuGet:
-Install-Package ImplicateX.TinyCLR.Drivers.Decoder.Ls7366
+Install-Package HomeLabsOne.TinyCLR.Drivers.Decoder.Ls7366
 
 Dependencies:
 
