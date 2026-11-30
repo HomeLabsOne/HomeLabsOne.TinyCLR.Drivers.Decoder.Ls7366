@@ -1,39 +1,39 @@
-# HomeLabsOne.TinyCLR.Drivers.Decoder.Ls7366
+﻿﻿# ImplicateX.TinyCLR.Drivers.Decoder.Ls7366
 
-A high-precision 32-bit quadrature decoder for TinyCLR OS 3.x based on the LS7366R hardware counter.  
-Unlike software-based rotary encoder solutions, the LS7366R provides dropout-free, skip-free, fully deterministic counting � ideal for mechanical encoders such as the EC11.
+A high‑precision 32‑bit quadrature decoder for TinyCLR OS 3.x based on the LS7366R hardware counter.  
+Unlike software‑based rotary encoder solutions, the LS7366R provides dropout‑free, skip‑free, fully deterministic counting — ideal for mechanical encoders such as the EC11.
 
-## ? Features
+## ✨ Features
 
-- True hardware quadrature decoding (1�, 2�, 4�)
-- 32-bit counter width
-- Stable SPI communication via TinyCLR Software-SPI
-- Event-driven detent reporting (`CounterChanged`)
+- True hardware quadrature decoding (1×, 2×, 4×)
+- 32‑bit counter width
+- Stable SPI communication via TinyCLR Software‑SPI
+- Event‑driven detent reporting (`CounterChanged`)
 - Direction detection via LS7366R status register
 - Detent alignment using configurable divider (default: 4)
 - Full register access (MDR0, MDR1, CNTR, OTR, STR)
 - Counter reset and load operations
-- Thread-safe implementation
+- Thread‑safe implementation
 
-## ?? Installation
+## 📦 Installation
 
 Install via NuGet:
-Install-Package HomeLabsOne.TinyCLR.Drivers.Decoder.Ls7366
+Install-Package ImplicateX.TinyCLR.Drivers.Decoder.Ls7366
 
 Dependencies:
 
-- GHIElectronics.TinyCLR.Core (= 3.0.1.6000)
-- GHIElectronics.TinyCLR.Devices.Gpio (= 3.0.1.6000)
-- GHIElectronics.TinyCLR.Native (= 3.0.1.6000)
+- GHIElectronics.TinyCLR.Core (≥ 3.0.1.6000)
+- GHIElectronics.TinyCLR.Devices.Gpio (≥ 3.0.1.6000)
+- GHIElectronics.TinyCLR.Native (≥ 3.0.1.6000)
 
-## ?? Hardware Requirements
+## 🔧 Hardware Requirements
 
 - LS7366R quadrature decoder IC  
 - EC11 or compatible mechanical rotary encoder  
-- 4 GPIO pins for Software-SPI (SCLK, MOSI, MISO, CS)  
-- TinyCLR-compatible SITCore board  
+- 4 GPIO pins for Software‑SPI (SCLK, MOSI, MISO, CS)  
+- TinyCLR‑compatible SITCore board  
 
-## ?? Usage Example (Modern C#)
+## 🚀 Usage Example (Modern C#)
 
 ```csharp
 // LS7366R Quadrature Decoder/Counter
@@ -60,11 +60,11 @@ quadDecoder_.CounterChanged += decoderEvent =>
 quadDecoder_.ResetCounter();
 quadDecoder_.Start();
 ```
-## ?? How It Works
+## 📡 How It Works
 The decoder operates on a fixed 5 ms polling interval.
 Each poll performs:
 Latching the counter into the OTR register
-Reading the 32-bit counter value
+Reading the 32‑bit counter value
 Reading the status register
 Determining movement direction
 Mapping raw counts to detent counts (counter / 4)
@@ -73,7 +73,7 @@ All SPI operations are synchronized using an internal lock.
 
 Alternatively, leave polling stopped and call `ProcessChanges()` from a single worker when an external encoder signal changes. It reports crossed detent boundaries in the net counter movement, including across 32-bit wraparound. Movement greater than 256 raw counts between reads is logged and discarded, and the new counter value becomes the baseline; this prevents an implausible reading from generating a large backlog of events. Direction reversals between reads cannot be reconstructed. The event status is the status sampled with that read. Do not call it concurrently with polling.
 
-## ?? API Overview
+## 📑 API Overview
 - Ls7366
 - Start() / Stop()
 - ProcessChanges()
@@ -84,17 +84,17 @@ Alternatively, leave polling stopped and call `ProcessChanges()` from a single w
 - ConfigureForEc11()
 - CounterChanged event
 - ChangedEventArgs
-- Count � detent-aligned count
-- RawCount � raw LS7366R counter value
-- Direction � Up / Down / Unknown
-- Status � raw status register byte
+- Count — detent‑aligned count
+- RawCount — raw LS7366R counter value
+- Direction — Up / Down / Unknown
+- Status — raw status register byte
 
 Direction
 - Up
 - Down
 - Unknown
 
-## ?? Debugging
+## 🛠 Debugging
 ```csharp
 decoder.DumpRegisters();
 ```
@@ -105,6 +105,6 @@ decoder.DumpRegisters();
 - OTR
 - STR (with decoded bit flags)
 
-## ?? TinyCLR OS
+## ❤️ TinyCLR OS
 
 Designed for modern embedded development using .NET and TinyCLR OS 3.0.2.3000.
