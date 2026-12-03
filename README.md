@@ -23,9 +23,9 @@ Install-Package HomeLabsOne.TinyCLR.Drivers.Decoder.Ls7366
 
 Dependencies:
 
-- GHIElectronics.TinyCLR.Core (≥ 3.0.1.6000)
-- GHIElectronics.TinyCLR.Devices.Gpio (≥ 3.0.1.6000)
-- GHIElectronics.TinyCLR.Native (≥ 3.0.1.6000)
+    - GHIElectronics.TinyCLR.Core (≥3.0.4.1000)
+- GHIElectronics.TinyCLR.Devices.Gpio (≥ 3.0.4.1000)
+- GHIElectronics.TinyCLR.Native (≥ 3.0.4.1000)
 ---
 ## 🔧 Hardware Requirements
 
@@ -113,4 +113,4 @@ decoder.DumpRegisters();
 ---
 ## ❤️ TinyCLR OS
 
-Designed for modern embedded development using .NET and TinyCLR OS 3.0.2.3000.
+Designed for modern embedded development using .NET and TinyCLR OS 3.0.4.1000.
